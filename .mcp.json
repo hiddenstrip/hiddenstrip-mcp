@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hiddenstrip": {
+      "command": "npx",
+      "args": ["-y", "hiddenstrip-mcp"],
+      "env": {
+        "HIDDENSTRIP_MAX_ATOMIC": "5000",
+        "HIDDENSTRIP_DAILY_CAP": "100"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.hiddenstrip/hiddenstrip",
+  "title": "HiddenStrip",
+  "description": "Read a public page with common hidden content stripped. $0.005 per read via x402, your own wallet.",
+  "websiteUrl": "https://hiddenstrip.com/llms.txt",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "hiddenstrip-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "HIDDENSTRIP_PAYER_PRIVATE_KEY",
+          "description": "Your own EVM wallet key, used only to sign x402 USDC payments on Base. Without it the tool explains the price and pays nothing. Use a dedicated low-balance wallet.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string",
+          "placeholder": "0x… (64 hex characters)"
+        },
+        {
+          "name": "HIDDENSTRIP_MAX_ATOMIC",
+          "description": "Most the wrapper will sign for one read, in USDC atomic units (5000 = $0.005). Max 1000000.",
+          "isRequired": false,
+          "format": "number",
+          "default": "5000"
+        },
+        {
+          "name": "HIDDENSTRIP_DAILY_CAP",
+          "description": "Most payments signed per process per UTC day. 0 disables the cap.",
+          "isRequired": false,
+          "format": "number",
+          "default": "100"
+        },
+        {
+          "name": "HIDDENSTRIP_EXPECTED_PAY_TO",
+          "description": "Refuse to pay any payTo except this address. Defaults to HiddenStrip's pinned payTo, which stays on even when HIDDENSTRIP_BASE_URL is overridden.",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "hiddenstrip-mcp",
+  "version": "0.1.0",
+  "description": "MCP server with one tool, read_page(url): reads a public page through HiddenStrip, paid per read via x402 from your own wallet.",
+  "mcpName": "com.hiddenstrip/hiddenstrip",
+  "type": "module",
+  "license": "MIT",
+  "author": "HiddenStrip",
+  "bin": {
+    "hiddenstrip-mcp": "bin/hiddenstrip-mcp.js"
+  },
+  "main": "src/server.js",
+  "exports": {
+    ".": "./src/server.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "server.json",
+    "npm-shrinkwrap.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://hiddenstrip.com/llms.txt",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "hiddenstrip",
+    "hidden-content",
+    "web-reader"
+  ],
+  "scripts": {
+    "test": "node --test --test-reporter=spec test/*.test.js",
+    "test:smoke": "node --test test/stdio-smoke.test.js",
+    "validate:server-json": "node scripts/validate-server-json.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "@x402/fetch": "2.32.0",
+    "viem": "2.58.4",
+    "zod": "4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}
