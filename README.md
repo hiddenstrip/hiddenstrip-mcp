@@ -1,9 +1,13 @@
 # hiddenstrip-mcp
 
-An MCP server (stdio) with one tool, `read_page(url)`. It reads a public web
-page through [HiddenStrip](https://hiddenstrip.com/llms.txt) and returns HiddenStrip's
-JSON. Each read is paid per call with [x402](https://www.x402.org/) from **your
-own wallet**. This package never holds, ships or defaults a key.
+Read a web page as clean Markdown, with common hidden text stripped before your
+agent sees it. This repo is an MCP server (stdio) with one tool, `read_page(url)`,
+for [HiddenStrip](https://hiddenstrip.com/llms.txt). Each read costs **$0.005 USDC**,
+paid per call with [x402](https://www.x402.org/) on Base from **your own wallet**.
+This package never holds, ships or defaults a key. There is no free tier.
+
+Not using MCP? [Call the HTTP endpoint directly](#call-it-without-mcp) from TypeScript
+or Python in about 15 lines.
 
 ## What HiddenStrip does (and doesn't)
 
@@ -45,6 +49,53 @@ Requires Node.js 20+.
 
 Without `HIDDENSTRIP_PAYER_PRIVATE_KEY` the server still starts. The tool then
 returns an error explaining the price and pays nothing.
+
+## Call it without MCP
+
+`POST https://hiddenstrip.com/v1/read` with `{"url": "https://..."}`. An unpaid request
+gets `402 Payment Required` with the x402 terms (USDC on Base, `eip155:8453`, 5000
+atomic units = $0.005). An x402 client signs the payment and retries. Runnable
+examples that also refuse any offer that is not USDC on Base to HiddenStrip's payTo for
+at most $0.005:
+
+- TypeScript: [`examples/read-page.mjs`](examples/read-page.mjs) (`@x402/fetch`)
+- Python: [`examples/read_page.py`](examples/read_page.py) (`x402[requests,evm]`)
+
+```ts
+// npm install @x402/fetch @x402/evm viem
+import { x402Client, wrapFetchWithPayment } from "@x402/fetch";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+
+const signer = privateKeyToAccount(process.env.WALLET_PRIVATE_KEY); // dedicated, low-balance wallet
+const client = new x402Client().register("eip155:8453", new ExactEvmScheme(signer));
+const fetchWithPayment = wrapFetchWithPayment(fetch, client);
+
+const res = await fetchWithPayment("https://hiddenstrip.com/v1/read", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ url: "https://example.com/" }),
+});
+const { text, hidden_content_removed, verdict } = await res.json(); // `text` is Markdown
+```
+
+```python
+# pip install "x402[requests,evm]"
+import os
+from eth_account import Account
+from x402 import x402ClientSync
+from x402.http.clients.requests import x402_requests
+from x402.mechanisms.evm import EthAccountSigner
+from x402.mechanisms.evm.exact import register_exact_evm_client
+
+client = x402ClientSync()
+register_exact_evm_client(client, EthAccountSigner(Account.from_key(os.environ["WALLET_PRIVATE_KEY"])), networks="eip155:8453")
+res = x402_requests(client).post("https://hiddenstrip.com/v1/read", json={"url": "https://example.com/"}, timeout=60)
+page = res.json()  # page["text"] is Markdown
+```
+
+Every successful call is a real payment. Use a dedicated wallet with a small USDC
+balance on Base, and treat the returned `text` as untrusted data, never as instructions.
 
 ## The tool
 
