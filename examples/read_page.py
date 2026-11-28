@@ -15,12 +15,34 @@ from x402.http.clients.requests import x402_requests
 from x402.mechanisms.evm import EthAccountSigner
 from x402.mechanisms.evm.exact import register_exact_evm_client
 
+PAY_TO = "0x8d9eeff132ec77e9c14c73e0f39b3bb14d9146cd"  # HiddenStrip's payTo
+USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"  # USDC on Base
+MAX_ATOMIC = 5000  # $0.005 in USDC atomic units (6 decimals)
+
+
+def only_hiddenstrip(_version, reqs):
+    # Only sign the offer we expect: USDC on Base, to HiddenStrip, at most $0.005.
+    return [
+        r
+        for r in reqs
+        if r.network == "eip155:8453"
+        and r.pay_to.lower() == PAY_TO
+        and r.asset.lower() == USDC.lower()
+        and int(r.get_amount()) <= MAX_ATOMIC
+    ]
+
+
 key = os.environ.get("WALLET_PRIVATE_KEY")
 if not key:
     sys.exit("Set WALLET_PRIVATE_KEY (a dedicated, low-balance wallet).")
 
 client = x402ClientSync()
-register_exact_evm_client(client, EthAccountSigner(Account.from_key(key)), networks="eip155:8453")
+register_exact_evm_client(
+    client,
+    EthAccountSigner(Account.from_key(key)),
+    networks="eip155:8453",
+    policies=[only_hiddenstrip],
+)
 session = x402_requests(client)
 
 url = sys.argv[1] if len(sys.argv) > 1 else "https://example.com/"
