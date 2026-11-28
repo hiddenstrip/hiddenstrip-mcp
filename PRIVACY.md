@@ -44,7 +44,7 @@ with the user-agent `HiddenStrip/0.1 (+https://hiddenstrip.com)`. The target sit
 sees HiddenStrip's request, not a connection from your machine.
 
 What HiddenStrip does with that is covered by HiddenStrip's own privacy page
-(draft: `safe-read-proposals/privacy-page-draft.md`; **TODO (HiddenStrip):** publish URL).
+(<https://hiddenstrip.com/privacy>).
 
 - **Retention** of request logs on HiddenStrip's side: **TODO (HiddenStrip)**, not
   decided or stated here.
