@@ -1,6 +1,6 @@
 # hiddenstrip-mcp
 
-Read a web page as clean Markdown, with common hidden text stripped before your
+Read a web page as Markdown, with common hidden text stripped before your
 agent sees it. This repo is an MCP server (stdio) with one tool, `read_page(url)`,
 for [HiddenStrip](https://hiddenstrip.com/llms.txt). Each read costs **$0.005 USDC**,
 paid per call with [x402](https://www.x402.org/) on Base from **your own wallet**.
