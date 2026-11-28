@@ -1,8 +1,8 @@
-# Privacy: hiddenstrip-mcp (DRAFT, not final)
+# Privacy: hiddenstrip-mcp
 
-> Draft written from the code at this commit. It is not legal advice and makes no
-> claims beyond what the code does. Items marked **TODO (HiddenStrip)** need a decision
-> or a fact we don't have.
+> Written from the code at this commit. It is not legal advice and makes no
+> claims beyond what the code does. HiddenStrip's own practices are described at
+> https://hiddenstrip.com/privacy.
 
 ## What this package is
 
@@ -43,12 +43,44 @@ HiddenStrip then fetches the page you asked for itself, from its own servers,
 with the user-agent `HiddenStrip/0.1 (+https://hiddenstrip.com)`. The target site
 sees HiddenStrip's request, not a connection from your machine.
 
-What HiddenStrip does with that is covered by HiddenStrip's own privacy page
-(<https://hiddenstrip.com/privacy>).
+What HiddenStrip does with that is covered by HiddenStrip's own privacy page at
+https://hiddenstrip.com/privacy.
 
-- **Retention** of request logs on HiddenStrip's side: **TODO (HiddenStrip)**, not
-  decided or stated here.
-- **Export or deletion** requests: **TODO (HiddenStrip)**, not decided or stated here.
+- **Retention** of request logs on HiddenStrip's side: each request can write two
+  records. A detailed line is kept on the server's temporary storage and is
+  deleted when the service restarts or is redeployed, which happens with every
+  update. That line holds the time, a request ID, the method and path, the HTTP
+  status, the response size and the processing time; a SHA-256 hash of the page
+  URL (with any #fragment removed) and the page's host name, not the full URL; a
+  hashed IP address (a SHA-256 hash of a secret value, the current month and the
+  IP — not the raw IP); the user-agent string (first 256 characters) and, if
+  sent, the host name of the Referer (no path or query) and an X-Client-Hint or
+  X-Agent-Id header (first 128 characters); the page's content type and a short
+  result summary; and, for paid calls, the paying wallet address, amount,
+  payment nonce, transaction hash and whether the payment was verified and
+  settled. The route in that line is a listed path, or other for anything else.
+  A short summary is also written to the host's logs (the service runs on
+  Render) and is kept under the host's own retention period, which HiddenStrip
+  does not control. That summary holds the method, the route, the HTTP status, a
+  coarse client type, a short name for the client software, whether a payment
+  header was sent, the payment outcome, the x402 payment version if a payment
+  header was sent, any error code, the reason a payment was rejected if one was,
+  and how long the request took. For a server error it also holds the error type
+  and the file and line in our code where it happened. Once a day the host's
+  logs also get a counts summary, and if too many error-page lines arrive in a
+  short time, a count of how many of those extra lines were not written. It does
+  not hold IP addresses, payer addresses, the target page URL, or page content.
+  HiddenStrip never logs page contents, the text it returns, the full page URL,
+  raw IP addresses or payment signatures. Payment details (wallet, amount,
+  transaction hash) appear in the temporary log line and are permanently public
+  on the Base blockchain; HiddenStrip doesn't keep a separate payment database.
+- **Export or deletion** requests: HiddenStrip keeps no accounts and no raw IP
+  addresses, only hashes, so a log line usually can't be linked to a person. The
+  paying wallet address appears in the temporary log line and is permanently
+  public on the Base blockchain, which HiddenStrip can't change or delete.
+  HiddenStrip doesn't keep a separate payment database. To ask what is held
+  about you, or to ask for deletion of what can be deleted, write to
+  hello@hiddenstrip.com.
 
 ## What it never sends or stores
 
@@ -75,5 +107,6 @@ inputs and results, including page text. Its privacy practices are its own.
 
 ## Contact
 
-hello@hiddenstrip.com (the contact published in `/.well-known/x402`).
-**TODO (HiddenStrip):** confirm this is the right privacy contact.
+hello@hiddenstrip.com (the contact published in `/.well-known/x402` and on
+https://hiddenstrip.com/privacy). This is the address for privacy questions and
+for export or deletion requests.
