@@ -1,6 +1,6 @@
 {
   "name": "hiddenstrip-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server with one tool, read_page(url): reads a public page through HiddenStrip, paid per read via x402 from your own wallet.",
   "mcpName": "com.hiddenstrip/hiddenstrip",
   "type": "module",
