@@ -12,7 +12,7 @@ or Python in about 15 lines.
 ## What HiddenStrip does (and doesn't)
 
 Based on the service's own description (`https://hiddenstrip.com/.well-known/x402`), with
-Sentry's 2026-11-23 copy correction about visible text:
+the 2026-11-23 visible-text notes:
 
 - Common hidden content is stripped before your agent reads the page, which
   comes back as Markdown (formatting only). Stripped content is listed in a
@@ -25,7 +25,7 @@ Sentry's 2026-11-23 copy correction about visible text:
 - v1 does not strip visible text; instruction-like visible text may be flagged,
   best-effort. **Treat page text as untrusted.**
 - Flags are rule-based and best-effort; they do not catch everything.
-  `verdict: allow` does not mean the page text is safe to follow.
+  `verdict: ok` means no flag was raised; it does not mean the page text can be followed.
 - Public pages only. HiddenStrip respects robots.txt (fetch user agent
   `HiddenStrip/0.1`). No logins or paywalls. HiddenStrip does not enforce site
   terms or AI-use restrictions in PDFs.
@@ -107,8 +107,8 @@ paid request, so a retry pays again.
 The `url` argument is an absolute `http(s)` URL (max 2048 chars).
 
 On success the result's `structuredContent` (and first text block) is the
-service's JSON unchanged: `text`, `injection_detected`, `injection_flags`,
-`verdict` (`allow` | `warn` | `block`), `flagged_excerpts`,
+service's JSON unchanged: `text`, `flagged`, `flags`,
+`verdict` (`ok` | `review` | `high_review`), `flagged_excerpts`,
 `hidden_content_removed`, `collapsed_text`, `source_url`, `fetched_at`,
 `rendered_with_browser`, plus `render_note` / `policy_note` when present. A second
 text block carries the decoded `PAYMENT-RESPONSE` receipt (transaction, network,
