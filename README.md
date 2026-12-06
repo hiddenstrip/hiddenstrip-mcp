@@ -218,9 +218,9 @@ npm run validate:server-json  # server.json vs the official MCP Registry schema
 HIDDENSTRIP_LIVE_PROBE=1 node --test test/live-probe.test.js  # unpaid probe of the live service
 ```
 
-The end-to-end tests boot the HiddenStrip app from `../safe-read` (override with
-`SAFE_READ_DIR`) with its in-process mock facilitator and a throwaway key
-generated inside the test. No chain is touched and nothing is paid.
+The end-to-end tests boot a local copy of the HiddenStrip app (point
+`SAFE_READ_DIR` at its directory) with its in-process mock facilitator and a
+throwaway key generated inside the test. No chain is touched and nothing is paid.
 
 ## License
 
